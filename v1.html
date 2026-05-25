@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAN'S TATTOO COLOR — LA Style Bangkok</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #080808;
+      --red: #FF2040;
+      --yellow: #FFE600;
+      --cyan: #00F0FF;
+      --white: #F8F8F8;
+      --gray: #111111;
+      --mid: #1c1c1c;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ─── CUSTOM CURSOR ─────────────────────────── */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--red);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(255,32,64,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.15s ease, width 0.3s, height 0.3s;
+    }
+
+    /* ─── NAV ───────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.6rem 3rem;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.9) 0%, transparent 100%);
+    }
+
+    .nav-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo .dot { color: var(--red); }
+
+    .nav-right { display: flex; align-items: center; gap: 2.5rem; }
+
+    .nav-links { display: flex; gap: 2rem; }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-book {
+      display: inline-block;
+      padding: 0.55rem 1.6rem;
+      border: 1.5px solid var(--red);
+      color: var(--white);
+      font-family: 'Anton', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-book:hover { background: var(--red); }
+
+    /* ─── HERO ──────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/tattoostudio-dark/1600/900') center/cover no-repeat;
+      filter: brightness(0.28) saturate(0.7);
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, var(--black) 0%, transparent 55%),
+        linear-gradient(to right, rgba(8,8,8,0.7) 0%, transparent 60%);
+    }
+
+    .hero-grain {
+      position: absolute; inset: 0; z-index: 1;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      align-self: end;
+      padding: 0 3rem 4rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge-line {
+      width: 32px; height: 1.5px;
+      background: var(--red);
+    }
+
+    .hero-badge-text {
+      font-size: 0.68rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .hero-headline {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(4.5rem, 14vw, 12rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-headline .h-white { color: var(--white); }
+    .hero-headline .h-red   { color: var(--red); }
+    .hero-headline .h-out   {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255,255,255,0.35);
+    }
+
+    .hero-footer {
+      position: relative; z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 3rem 3.5rem;
+    }
+
+    .hero-desc {
+      max-width: 320px;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.75;
+    }
+
+    .hero-desc strong { color: var(--white); }
+
+    .hero-cta-group { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.1rem 2.8rem;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Anton', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--yellow);
+      color: var(--black);
+      transform: translate(-4px, -4px);
+    }
+
+    .hero-cta-arrow {
+      width: 20px; height: 20px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-scroll {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .hero-vertical-text {
+      position: absolute;
+      right: 2.5rem; top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      transform-origin: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.2);
+      text-transform: uppercase;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    /* ─── MARQUEE ───────────────────────────────── */
+    .marquee-wrap {
+      background: var(--red);
+      overflow: hidden;
+      padding: 0.65rem 0;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scroll-left 22s linear infinite;
+    }
+
+    .marquee-track .item {
+      display: inline-block;
+      font-family: 'Anton', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0 1.8rem;
+    }
+
+    .marquee-track .star {
+      display: inline-block;
+      color: var(--yellow);
+      padding: 0 0.5rem;
+    }
+
+    @keyframes scroll-left {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION UTILITY ───────────────────────── */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1.5px;
+      background: currentColor;
+    }
+
+    /* ─── WORKS ─────────────────────────────────── */
+    .works {
+      padding: 6rem 3rem;
+      background: var(--gray);
+    }
+
+    .works-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+    }
+
+    .works-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .works-title .accent { color: var(--yellow); }
+
+    .works-meta {
+      text-align: right;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.8;
+    }
+
+    .works-meta a {
+      color: var(--cyan);
+      text-decoration: none;
+      border-bottom: 1px solid var(--cyan);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+    }
+
+    .wi { position: relative; overflow: hidden; }
+
+    .wi:nth-child(1) { grid-column: 1 / 7;  aspect-ratio: 4/3; }
+    .wi:nth-child(2) { grid-column: 7 / 10; aspect-ratio: 3/4; }
+    .wi:nth-child(3) { grid-column: 10/ 13; aspect-ratio: 3/4; }
+    .wi:nth-child(4) { grid-column: 1 / 5;  aspect-ratio: 3/2; }
+    .wi:nth-child(5) { grid-column: 5 / 9;  aspect-ratio: 3/2; }
+    .wi:nth-child(6) { grid-column: 9 / 13; aspect-ratio: 3/2; }
+
+    .wi img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.75) brightness(0.92);
+      transition: transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.4s;
+    }
+
+    .wi:hover img {
+      transform: scale(1.07);
+      filter: saturate(1.25) brightness(1.05);
+    }
+
+    .wi-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.2rem 1rem;
+      background: linear-gradient(to top, rgba(8,8,8,0.75) 0%, transparent 100%);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .wi:hover .wi-label { opacity: 1; }
+
+    /* ─── STATEMENT ─────────────────────────────── */
+    .statement {
+      padding: 9rem 3rem;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .statement-bg-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(6rem, 22vw, 20rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.03);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .statement-inner {
+      position: relative; z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .statement-hed {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 0.93;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .statement-hed .accent { color: var(--red); }
+
+    .statement-body {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.9;
+      max-width: 580px;
+      margin: 0 auto 3rem;
+    }
+
+    .statement-body strong { color: var(--white); }
+
+    .statement-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .statement-divider::before,
+    .statement-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ─── PILLARS ───────────────────────────────── */
+    .pillars {
+      background: var(--gray);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pillar {
+      padding: 4rem 3rem;
+      border-right: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .pillar:last-child { border-right: none; }
+
+    .pillar::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: var(--red);
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.76,0,0.24,1);
+      z-index: 0;
+    }
+
+    .pillar:hover::before { transform: translateY(0); }
+
+    .pillar-inner { position: relative; z-index: 1; }
+
+    .pillar-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(255,255,255,0.06);
+      margin-bottom: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .pillar:hover .pillar-num { color: rgba(0,0,0,0.15); }
+
+    .pillar-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      transition: color 0.3s;
+    }
+
+    .pillar:hover .pillar-title { color: var(--yellow); }
+
+    .pillar-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.8;
+      transition: color 0.3s;
+    }
+
+    .pillar:hover .pillar-desc { color: rgba(0,0,0,0.75); }
+
+    /* ─── ARTIST STRIP ──────────────────────────── */
+    .artist-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+
+    .artist-img {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .artist-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.3) brightness(0.7);
+    }
+
+    .artist-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,32,64,0.15), transparent 60%);
+    }
+
+    .artist-content {
+      background: var(--mid);
+      padding: 5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .artist-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .artist-title .line-red { color: var(--red); }
+
+    .artist-body {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.85;
+      max-width: 380px;
+      margin-bottom: 3rem;
+    }
+
+    .artist-body strong { color: var(--white); }
+
+    .artist-stats {
+      display: flex;
+      gap: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 2rem;
+    }
+
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.5rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-top: 0.3rem;
+    }
+
+    /* ─── BOOKING CTA ───────────────────────────── */
+    .booking {
+      position: relative;
+      padding: 7rem 3rem;
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .booking-bg {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/darkink-bkk/1400/700') center/cover no-repeat;
+      filter: brightness(0.12) saturate(0.3);
+    }
+
+    .booking-inner {
+      position: relative; z-index: 1;
+      max-width: 1000px;
+    }
+
+    .booking-hed {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(4rem, 11vw, 10rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    .booking-hed .red-line { color: var(--red); }
+    .booking-hed .out-line {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255,255,255,0.3);
+    }
+
+    .booking-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 3rem;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Anton', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow);
+      color: var(--black);
+      transform: translate(-4px, -4px);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 1.2rem 2.5rem;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.6);
+      font-family: 'Anton', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: border-color 0.25s, color 0.25s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .booking-note {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── FOOTER ────────────────────────────────── */
+    footer {
+      background: var(--gray);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+      padding: 4rem 3rem 3rem;
+    }
+
+    .footer-brand-logo {
+      font-family: 'Anton', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand-logo .dot { color: var(--red); }
+
+    .footer-tagline {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.7;
+      max-width: 220px;
+    }
+
+    .footer-col-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-socials a {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-socials a:hover { color: var(--red); }
+
+    /* ─── SCROLL REVEAL ─────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.34s; }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ─── NAV ───────────────────────────────────── -->
+  <nav>
+    <a href="#" class="nav-logo">HAN'S<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#works">Work</a>
+        <a href="#about">About</a>
+        <a href="#booking">Contact</a>
+      </nav>
+      <a href="#booking" class="nav-book">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ──────────────────────────────────── -->
+  <header class="hero" id="home">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+
+    <div class="hero-vertical-text">Bangkok, Thailand — Est. 2019</div>
+
+    <!-- Main headline -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-line"></div>
+        <span class="hero-badge-text">LA Style Tattoo Studio</span>
+      </div>
+      <h1 class="hero-headline">
+        <span class="h-white">HAN'S</span><br>
+        <span class="h-red">TATTOO</span><br>
+        <span class="h-out">COLOR</span>
+      </h1>
+    </div>
+
+    <!-- Footer row -->
+    <div class="hero-footer">
+      <p class="hero-desc">
+        ร้านสักสไตล์ LA ที่เชื่อว่า<br>
+        <strong>ทุกลายต้องโดดเด่น ทุกสีต้องจริง</strong><br>
+        สำหรับคนที่กล้าเป็นตัวเอง
+      </p>
+      <div class="hero-cta-group">
+        <a href="#booking" class="hero-cta">
+          จองคิว / Book
+          <span class="hero-cta-arrow">→</span>
+        </a>
+        <span class="hero-scroll">Scroll to explore ↓</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── MARQUEE ──────────────────────────────── -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="item">Bold Color</span><span class="star">★</span>
+      <span class="item">LA Style</span><span class="star">★</span>
+      <span class="item">Bangkok Based</span><span class="star">★</span>
+      <span class="item">No Boring Ink</span><span class="star">★</span>
+      <span class="item">สีสดใส</span><span class="star">★</span>
+      <span class="item">ลายโดดเด่น</span><span class="star">★</span>
+      <span class="item">Energy สูง</span><span class="star">★</span>
+      <span class="item">Urban Attitude</span><span class="star">★</span>
+      <span class="item">Bold Color</span><span class="star">★</span>
+      <span class="item">LA Style</span><span class="star">★</span>
+      <span class="item">Bangkok Based</span><span class="star">★</span>
+      <span class="item">No Boring Ink</span><span class="star">★</span>
+      <span class="item">สีสดใส</span><span class="star">★</span>
+      <span class="item">ลายโดดเด่น</span><span class="star">★</span>
+      <span class="item">Energy สูง</span><span class="star">★</span>
+      <span class="item">Urban Attitude</span><span class="star">★</span>
+    </div>
+  </div>
+
+  <!-- ─── WORKS ────────────────────────────────── -->
+  <section class="works" id="works">
+    <div class="works-top reveal">
+      <div>
+        <p class="section-tag">Portfolio</p>
+        <h2 class="works-title">FRESH INK<br><span class="accent">LOUD COLORS</span></h2>
+      </div>
+      <div class="works-meta">
+        <p>Selected Work — 2023/24</p>
+        <a href="#">See All →</a>
+      </div>
+    </div>
+    <div class="works-grid reveal">
+      <div class="wi">
+        <img src="https://picsum.photos/seed/tattoo-color-sleeve/800/600" alt="Color sleeve tattoo">
+        <div class="wi-label">Color Sleeve</div>
+      </div>
+      <div class="wi">
+        <img src="https://picsum.photos/seed/bold-tattoo-arm/500/667" alt="Bold arm tattoo">
+        <div class="wi-label">Bold Arm</div>
+      </div>
+      <div class="wi">
+        <img src="https://picsum.photos/seed/la-style-ink/500/667" alt="LA style tattoo">
+        <div class="wi-label">LA Style</div>
+      </div>
+      <div class="wi">
+        <img src="https://picsum.photos/seed/vibrant-tattoo-chest/700/467" alt="Vibrant tattoo">
+        <div class="wi-label">Vibrant Chest</div>
+      </div>
+      <div class="wi">
+        <img src="https://picsum.photos/seed/urban-skin-art/700/467" alt="Urban tattoo">
+        <div class="wi-label">Urban Art</div>
+      </div>
+      <div class="wi">
+        <img src="https://picsum.photos/seed/neon-tattoo-legs/700/467" alt="Neon tattoo">
+        <div class="wi-label">Neon Legs</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATEMENT ───────────────────────────── -->
+  <section class="statement">
+    <div class="statement-bg-text">BOLD</div>
+    <div class="statement-inner">
+      <p class="section-tag reveal" style="justify-content:center;">Our Attitude</p>
+      <h2 class="statement-hed reveal">
+        WE DON'T DO<br>
+        <span class="accent">BORING.</span>
+      </h2>
+      <p class="statement-body reveal reveal-delay-1">
+        ทุกลายที่ออกจากมือเรา <strong>ต้องมีชีวิต</strong><br>
+        สีต้องสด · เส้นต้องชัด · ความรู้สึกต้องโดน<br><br>
+        Han's คือที่ของคนที่ <strong>กล้าแสดงออก</strong> —
+        ไม่ต้องการ tattoo แบบทุกคน แต่ต้องการ tattoo
+        ที่เป็น <strong>ตัวเอง 100%</strong>
+      </p>
+      <div class="statement-divider reveal reveal-delay-2">LA Style × Bangkok Energy</div>
+    </div>
+  </section>
+
+  <!-- ─── PILLARS ──────────────────────────────── -->
+  <section class="pillars" id="about">
+    <div style="padding: 4rem 3rem 0; ">
+      <p class="section-tag reveal">How We Work</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar reveal">
+        <div class="pillar-inner">
+          <div class="pillar-num">01</div>
+          <div class="pillar-title">Bold First</div>
+          <p class="pillar-desc">ไม่มี "เบาๆ" ในพจนานุกรมของเรา ทุก design ต้องมี impact ตั้งแต่แรกเห็น — เพราะ skin ของคุณคือ canvas ที่ดีที่สุด</p>
+        </div>
+      </div>
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-inner">
+          <div class="pillar-num">02</div>
+          <div class="pillar-title">Color is King</div>
+          <p class="pillar-desc">เราใช้สีเป็นภาษา — สดใส, เข้มข้น, อยู่ได้นาน สีที่เราลงไม่ใช่แค่หมึก แต่คือ energy ที่ติดอยู่กับคุณตลอดไป</p>
+        </div>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-inner">
+          <div class="pillar-num">03</div>
+          <div class="pillar-title">Your Skin, Your Story</div>
+          <p class="pillar-desc">ทุก session คือการสร้าง identity ให้กับคนหนึ่งคน เราฟัง, เราออกแบบ, เราลงมือ — จนกว่าคุณจะรู้สึกว่า "นี่แหละ ตัวกู"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ARTIST STRIP ─────────────────────────── -->
+  <div class="artist-strip">
+    <div class="artist-img">
+      <img src="https://picsum.photos/seed/tattoo-artist-working/700/520" alt="Tattoo artist at work">
+    </div>
+    <div class="artist-content">
+      <h2 class="artist-title reveal">
+        THE ARTIST<br>
+        <span class="line-red">BEHIND</span><br>
+        THE INK
+      </h2>
+      <p class="artist-body reveal reveal-delay-1">
+        Han เริ่มต้นจากความหลงใหลใน <strong>street art และ culture LA</strong>
+        ก่อนจะนำ energy นั้นมาถ่ายทอดผ่านงาน tattoo ที่ผสมผสาน
+        ความ bold ของ American style เข้ากับ <strong>ความคมชัดแบบ Asia</strong>
+      </p>
+      <div class="artist-stats reveal reveal-delay-2">
+        <div>
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Pieces Done</div>
+        </div>
+        <div>
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Years Exp.</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Attitude</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── BOOKING ──────────────────────────────── -->
+  <section class="booking" id="booking">
+    <div class="booking-bg"></div>
+    <div class="booking-inner">
+      <p class="section-tag reveal">Get Inked</p>
+      <h2 class="booking-hed reveal">
+        READY<br>
+        <span class="red-line">TO GO</span><br>
+        <span class="out-line">BOLD?</span>
+      </h2>
+      <div class="booking-actions reveal reveal-delay-1">
+        <a href="#" class="btn-primary">จองคิวเลย →</a>
+        <a href="#" class="btn-secondary">See Our Work</a>
+      </div>
+      <p class="booking-note reveal reveal-delay-2">LINE: @hanstattoocolor · IG: @hans.tattoo.color · Bangkok, Thailand</p>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ───────────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-logo">HAN'S<span class="dot">.</span></div>
+        <p class="footer-tagline">ร้านสักสไตล์ LA ที่เชื่อว่าทุก tattoo ต้องมีชีวิต สีสด เส้นคม กล้าพอที่จะโดดเด่น</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Studio</p>
+        <ul class="footer-links">
+          <li><a href="#">About Han's</a></li>
+          <li><a href="#">Portfolio</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Connect</p>
+        <ul class="footer-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">LINE OA</a></li>
+          <li><a href="#">Bangkok Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 Han's Tattoo Color — All Rights Reserved</p>
+      <div class="footer-socials">
+        <a href="#">IG</a>
+        <a href="#">TK</a>
+        <a href="#">LINE</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring   = document.getElementById('cursorRing');
+    let cx = 0, cy = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      cx = e.clientX; cy = e.clientY;
+      cursor.style.left = cx + 'px';
+      cursor.style.top  = cy + 'px';
+    });
+
+    (function animRing() {
+      rx += (cx - rx) * 0.12;
+      ry += (cy - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width  = '20px';
+        cursor.style.height = '20px';
+        ring.style.width    = '60px';
+        ring.style.height   = '60px';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width  = '12px';
+        cursor.style.height = '12px';
+        ring.style.width    = '40px';
+        ring.style.height   = '40px';
+      });
+    });
+
+    // ── Hero parallax
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (heroBg) heroBg.style.transform = `translateY(${y * 0.38}px)`;
+    }, { passive: true });
+
+    // ── Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    revealEls.forEach(el => io.observe(el));
+
+    // ── Nav transparency on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        nav.style.background = 'rgba(8,8,8,0.96)';
+        nav.style.backdropFilter = 'blur(12px)';
+      } else {
+        nav.style.background = 'linear-gradient(to bottom, rgba(8,8,8,0.9) 0%, transparent 100%)';
+        nav.style.backdropFilter = 'none';
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>

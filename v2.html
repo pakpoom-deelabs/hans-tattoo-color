@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAN'S TATTOO COLOR — LA STYLE BANGKOK</title>
+<style>
+:root {
+  --ink: #060606;
+  --bone: #EDEADE;
+  --pink: #FF006E;
+  --cyan: #00D9FF;
+  --acid: #BEFF00;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--bone);font-family:'Arial Black','Arial Bold',Gadget,sans-serif;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+.cur{position:fixed;width:10px;height:10px;background:var(--pink);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;}
+.cur-ring{position:fixed;width:38px;height:38px;border:1.5px solid var(--pink);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .25s,height .25s;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;}
+nav::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,6,6,.92) 0%,transparent 100%);pointer-events:none;}
+.logo{font-size:14px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;position:relative;z-index:1;}
+.logo mark{background:none;color:var(--pink);}
+.nav-r{display:flex;align-items:center;gap:28px;position:relative;z-index:1;}
+.nav-a{font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:rgba(237,234,222,.55);text-decoration:none;transition:color .2s;}
+.nav-a:hover{color:var(--bone);}
+.nav-btn{font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--pink);padding:10px 22px;text-decoration:none;transition:background .2s;}
+.nav-btn:hover{background:var(--bone);}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:580px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.3) saturate(1.3);}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 85%,rgba(255,0,110,.18) 0%,transparent 55%),linear-gradient(to top,var(--ink) 18%,transparent 65%);}
+.hero-content{position:relative;z-index:1;padding:0 48px 64px;}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.hero-eline{width:30px;height:1px;background:var(--pink);}
+.hero-eyebrow span{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--pink);}
+.hero-title{font-size:clamp(70px,14vw,200px);font-weight:900;text-transform:uppercase;line-height:.85;letter-spacing:-.02em;margin-bottom:32px;}
+.hero-title .t1{color:var(--bone);display:block;}
+.hero-title .t2{color:transparent;-webkit-text-stroke:2px var(--pink);display:block;}
+.hero-title .t3{color:var(--pink);display:block;}
+.hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;}
+.hero-desc{font-family:Arial,sans-serif;font-weight:400;font-size:14px;line-height:1.9;color:rgba(237,234,222,.52);max-width:310px;}
+.hero-cta{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);background:var(--bone);padding:18px 36px;text-decoration:none;position:relative;overflow:hidden;transition:color .4s;white-space:nowrap;flex-shrink:0;}
+.hero-cta::before{content:'';position:absolute;inset:0;background:var(--pink);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.77,0,.18,1);}
+.hero-cta:hover{color:var(--bone);}
+.hero-cta:hover::before{transform:scaleX(1);transform-origin:left;}
+.hero-cta span{position:relative;z-index:1;}
+.hero-scroll{position:absolute;right:48px;bottom:calc(50% - 20px);transform:rotate(90deg);transform-origin:right center;font-family:'Courier New',monospace;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(237,234,222,.25);display:flex;align-items:center;gap:10px;}
+.hero-scroll::after{content:'';width:36px;height:1px;background:rgba(237,234,222,.15);}
+
+/* MARQUEE */
+.marquee{background:var(--pink);overflow:hidden;padding:13px 0;}
+.mq-inner{display:flex;animation:ticker 28s linear infinite;white-space:nowrap;}
+.mq-inner:hover{animation-play-state:paused;}
+.mq-word{font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding:0 22px;flex-shrink:0;}
+.mq-dot{width:4px;height:4px;background:var(--ink);border-radius:50%;opacity:.35;flex-shrink:0;align-self:center;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* STATS */
+.stats{background:#0d0d0d;border-bottom:1px solid rgba(237,234,222,.06);padding:44px 48px;display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-cell{padding:0 28px;border-right:1px solid rgba(237,234,222,.06);}
+.stat-cell:first-child{padding-left:0;}
+.stat-cell:last-child{border-right:none;}
+.stat-n{font-size:clamp(38px,5vw,64px);font-weight:900;color:var(--bone);line-height:1;margin-bottom:6px;}
+.stat-suf{font-size:.45em;color:var(--pink);vertical-align:super;}
+.stat-l{font-family:'Courier New',monospace;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(237,234,222,.32);}
+
+/* WORK */
+.work{padding:96px 0 72px;}
+.work-head{padding:0 48px;margin-bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;}
+.work-head h2{font-size:clamp(48px,9vw,124px);font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.02em;}
+.wh-outline{color:transparent;-webkit-text-stroke:2px var(--bone);display:block;}
+.work-hint{font-family:'Courier New',monospace;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(237,234,222,.28);display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.work-hint::before{content:'';width:18px;height:1px;background:rgba(237,234,222,.18);}
+.gallery{display:flex;gap:10px;padding:0 48px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;align-items:flex-start;}
+.gallery:active{cursor:grabbing;}
+.gallery::-webkit-scrollbar{display:none;}
+.gc{flex-shrink:0;position:relative;overflow:hidden;}
+.gc:nth-child(1){width:255px;height:360px;}
+.gc:nth-child(2){width:195px;height:275px;margin-top:85px;}
+.gc:nth-child(3){width:300px;height:425px;}
+.gc:nth-child(4){width:215px;height:315px;margin-top:55px;}
+.gc:nth-child(5){width:255px;height:375px;margin-top:25px;}
+.gc:nth-child(6){width:175px;height:255px;margin-top:105px;}
+.gc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.23,1,.32,1);}
+.gc:hover img{transform:scale(1.06);}
+.gc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(255,0,110,.88) 0%,transparent 55%);opacity:0;transition:opacity .35s;display:flex;align-items:flex-end;padding:18px;}
+.gc:hover .gc-ov{opacity:1;}
+.gc-lbl{font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);}
+
+/* SPLIT / ABOUT */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:78vh;}
+.split-img{position:relative;overflow:hidden;}
+.split-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75);}
+.split-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 75%,var(--ink) 100%);}
+.split-txt{padding:80px 60px;display:flex;flex-direction:column;justify-content:center;background:#0a0a0a;}
+.split-lbl{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--cyan);margin-bottom:26px;}
+.split-h{font-size:clamp(30px,4vw,54px);font-weight:900;text-transform:uppercase;line-height:1;margin-bottom:28px;}
+.split-h em{font-style:normal;color:var(--pink);}
+.split-p{font-family:Arial,sans-serif;font-size:14px;line-height:1.85;color:rgba(237,234,222,.52);margin-bottom:36px;max-width:380px;}
+.tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;padding:7px 13px;border:1px solid rgba(237,234,222,.14);color:rgba(237,234,222,.45);transition:all .2s;cursor:default;}
+.tag:hover{border-color:var(--pink);color:var(--pink);}
+
+/* SERVICES */
+.services{padding:100px 48px;background:#080808;}
+.svc-lbl{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--acid);margin-bottom:14px;}
+.svc-title{font-size:clamp(42px,6.5vw,86px);font-weight:900;text-transform:uppercase;line-height:.88;margin-bottom:60px;letter-spacing:-.02em;}
+.svc-row{border-top:1px solid rgba(237,234,222,.07);padding:26px 0;display:grid;grid-template-columns:48px 1fr 220px auto;gap:20px;align-items:center;transition:border-color .25s;cursor:default;}
+.svc-row:hover{border-color:rgba(255,0,110,.45);}
+.svc-row:last-child{border-bottom:1px solid rgba(237,234,222,.07);}
+.svc-n{font-family:'Courier New',monospace;font-size:10px;color:var(--pink);letter-spacing:.1em;}
+.svc-name{font-size:clamp(17px,2.2vw,26px);font-weight:900;text-transform:uppercase;letter-spacing:.03em;transition:color .25s;}
+.svc-row:hover .svc-name{color:var(--pink);}
+.svc-desc{font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:rgba(237,234,222,.33);}
+.svc-arr{font-size:20px;color:rgba(237,234,222,.14);transition:all .25s;text-align:right;}
+.svc-row:hover .svc-arr{color:var(--pink);transform:translate(4px,-4px);}
+
+/* BIG QUOTE */
+.bq{padding:140px 48px;position:relative;overflow:hidden;}
+.bq-ghost{position:absolute;top:50%;left:-3%;transform:translateY(-50%);font-size:clamp(80px,19vw,250px);font-weight:900;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(237,234,222,.03);white-space:nowrap;pointer-events:none;letter-spacing:-.04em;user-select:none;}
+.bq-body{position:relative;z-index:1;max-width:920px;}
+.bq-line{font-size:clamp(32px,5.5vw,78px);font-weight:900;text-transform:uppercase;line-height:1;letter-spacing:-.01em;display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:4px;}
+.bq-f{color:var(--bone);}
+.bq-o{color:transparent;-webkit-text-stroke:2px var(--bone);}
+.bq-pk{color:var(--pink);}
+.bq-pko{color:transparent;-webkit-text-stroke:2px var(--pink);}
+.bq-badge{font-family:'Courier New',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);border:1px solid var(--pink);padding:6px 12px;font-weight:normal;display:inline-block;position:relative;top:-.12em;flex-shrink:0;}
+
+/* BOOKING */
+.booking{background:var(--pink);padding:96px 48px;display:grid;grid-template-columns:1fr 320px;gap:60px;align-items:center;}
+.bk-h{font-size:clamp(46px,8.5vw,116px);font-weight:900;text-transform:uppercase;line-height:.88;color:var(--ink);letter-spacing:-.02em;}
+.bk-o{color:transparent;-webkit-text-stroke:3px var(--ink);}
+.bk-r{display:flex;flex-direction:column;gap:16px;}
+.bk-info{font-family:Arial,sans-serif;font-size:13px;line-height:1.85;color:rgba(6,6,6,.65);}
+.bk-btn{display:block;background:var(--ink);color:var(--pink);text-decoration:none;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;padding:18px 28px;text-align:center;transition:all .3s;}
+.bk-btn:hover{background:#111;color:var(--bone);}
+.bk-btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);}
+.bk-btn.ghost:hover{background:var(--ink);color:var(--pink);}
+
+/* FOOTER */
+footer{padding:60px 48px;border-top:1px solid rgba(237,234,222,.07);}
+.ft{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;margin-bottom:44px;}
+.f-logo{font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}
+.f-logo mark{background:none;color:var(--pink);}
+.f-sub{font-family:Arial,sans-serif;font-size:12px;line-height:1.75;color:rgba(237,234,222,.33);}
+.f-h{font-size:9px;font-weight:900;letter-spacing:.32em;text-transform:uppercase;color:rgba(237,234,222,.28);margin-bottom:16px;}
+.f-ul{list-style:none;}
+.f-ul li{margin-bottom:10px;}
+.f-ul a{font-family:Arial,sans-serif;font-size:13px;color:rgba(237,234,222,.42);text-decoration:none;transition:color .2s;}
+.f-ul a:hover{color:var(--pink);}
+.f-bot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid rgba(237,234,222,.05);font-family:'Courier New',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,234,222,.17);}
+
+/* REVEALS */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.rv-l{opacity:0;transform:translateX(-22px);transition:opacity .7s ease,transform .7s ease;}
+.rv.on,.rv-l.on{opacity:1;transform:translate(0);}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  .nav-a{display:none;}
+  .hero-content{padding:0 20px 44px;}
+  .hero-bot{flex-direction:column;align-items:flex-start;}
+  .hero-scroll{display:none;}
+  .stats{grid-template-columns:1fr 1fr;padding:28px 20px;gap:20px;}
+  .stat-cell{border-right:none;padding:0;}
+  .work-head{padding:0 20px;flex-direction:column;align-items:flex-start;gap:10px;}
+  .gallery{padding:0 20px;}
+  .split{grid-template-columns:1fr;}
+  .split-img{height:52vw;}
+  .split-txt{padding:48px 20px;}
+  .services{padding:60px 20px;}
+  .svc-row{grid-template-columns:40px 1fr auto;}
+  .svc-desc{display:none;}
+  .bq{padding:80px 20px;}
+  .booking{grid-template-columns:1fr;padding:60px 20px;}
+  footer{padding:44px 20px;}
+  .ft{grid-template-columns:1fr;gap:28px;}
+  .f-bot{flex-direction:column;gap:8px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">HAN'S <mark>TATTOO</mark> COLOR</div>
+  <div class="nav-r">
+    <a class="nav-a" href="#work">WORK</a>
+    <a class="nav-a" href="#services">SERVICES</a>
+    <a class="nav-a" href="#about">ABOUT</a>
+    <a class="nav-btn" href="#booking">BOOK NOW</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://picsum.photos/seed/urban-tattoo-studio/1600/900" alt="">
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eline"></div>
+      <span>BANGKOK × LA STYLE — CUSTOM COLOR TATTOO</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="t1">MAKE</span>
+      <span class="t2">IT</span>
+      <span class="t3">LOUD</span>
+    </h1>
+    <div class="hero-bot">
+      <p class="hero-desc">ไม่ใช่แค่รอยสัก — มันคือตัวตนของคุณที่ถาวรบนผิวหนัง<br>LA style. Bangkok energy. Bold colors. Zero compromise.</p>
+      <a class="hero-cta" href="#booking"><span>จองคิวเลย →</span></a>
+    </div>
+  </div>
+  <div class="hero-scroll">SCROLL TO EXPLORE</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-inner" id="mqInner"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-cell rv">
+    <div class="stat-n"><span class="cnt" data-to="500">0</span><span class="stat-suf">+</span></div>
+    <div class="stat-l">Tattoos Completed</div>
+  </div>
+  <div class="stat-cell rv" style="transition-delay:.1s">
+    <div class="stat-n"><span class="cnt" data-to="8">0</span><span class="stat-suf">YRS</span></div>
+    <div class="stat-l">Years Active</div>
+  </div>
+  <div class="stat-cell rv" style="transition-delay:.2s">
+    <div class="stat-n"><span class="cnt" data-to="100">0</span><span class="stat-suf">%</span></div>
+    <div class="stat-l">Custom Designs</div>
+  </div>
+  <div class="stat-cell rv" style="transition-delay:.3s">
+    <div class="stat-n"><span class="cnt" data-to="12">0</span><span class="stat-suf">K</span></div>
+    <div class="stat-l">IG Followers</div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-head">
+    <h2 class="rv">
+      <span>THE</span>
+      <span class="wh-outline">INK</span>
+    </h2>
+    <div class="work-hint">DRAG TO EXPLORE</div>
+  </div>
+  <div class="gallery" id="gallery">
+    <div class="gc">
+      <img src="https://picsum.photos/seed/colorink-bold/400/580" alt="Color tattoo">
+      <div class="gc-ov"><span class="gc-lbl">COLOR REALISM</span></div>
+    </div>
+    <div class="gc">
+      <img src="https://picsum.photos/seed/tattoo-flash/300/440" alt="Flash tattoo">
+      <div class="gc-ov"><span class="gc-lbl">FLASH DESIGN</span></div>
+    </div>
+    <div class="gc">
+      <img src="https://picsum.photos/seed/neotraditional-art/460/640" alt="Neo traditional">
+      <div class="gc-ov"><span class="gc-lbl">NEO TRADITIONAL</span></div>
+    </div>
+    <div class="gc">
+      <img src="https://picsum.photos/seed/japanese-ink/340/500" alt="Japanese style">
+      <div class="gc-ov"><span class="gc-lbl">JAPANESE</span></div>
+    </div>
+    <div class="gc">
+      <img src="https://picsum.photos/seed/vibrant-tattooing/390/570" alt="Vibrant color">
+      <div class="gc-ov"><span class="gc-lbl">VIBRANT COLOR</span></div>
+    </div>
+    <div class="gc">
+      <img src="https://picsum.photos/seed/street-art-ink/270/400" alt="Street art style">
+      <div class="gc-ov"><span class="gc-lbl">STREET STYLE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / SPLIT -->
+<section class="split" id="about">
+  <div class="split-img rv-l">
+    <img src="https://picsum.photos/seed/tattoo-artist-studio/700/900" alt="Han's tattoo studio">
+  </div>
+  <div class="split-txt rv">
+    <div class="split-lbl">// ABOUT THE STUDIO</div>
+    <h2 class="split-h">
+      WHERE <em>BOLD</em><br>BECOMES<br><em>PERMANENT</em>
+    </h2>
+    <p class="split-p">
+      HAN'S TATTOO COLOR คือสตูดิโอที่ผสม DNA ของ LA street culture เข้ากับ energy ของกรุงเทพฯ เราไม่ทำแบบ template — ทุกลายสักออกแบบมาเพื่อคุณโดยเฉพาะ สีสัน, เส้น, ความหมาย — ทุกอย่างต้องสมบูรณ์แบบ
+    </p>
+    <div class="tags">
+      <span class="tag">LA STYLE</span>
+      <span class="tag">COLOR REALISM</span>
+      <span class="tag">NEO TRADITIONAL</span>
+      <span class="tag">JAPANESE</span>
+      <span class="tag">BOLD LINE</span>
+      <span class="tag">CUSTOM ONLY</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="svc-lbl">// WHAT WE DO</div>
+  <h2 class="svc-title rv">OUR<br>SERVICES</h2>
+  <div class="svc-row rv">
+    <span class="svc-n">01</span>
+    <span class="svc-name">Custom Color Tattoo</span>
+    <span class="svc-desc">Full custom design — ทุก piece ทำขึ้นมาใหม่เพื่อคุณ</span>
+    <span class="svc-arr">↗</span>
+  </div>
+  <div class="svc-row rv" style="transition-delay:.08s">
+    <span class="svc-n">02</span>
+    <span class="svc-name">Cover Up</span>
+    <span class="svc-desc">เปลี่ยนรอยสักเก่าให้กลายเป็น masterpiece ใหม่</span>
+    <span class="svc-arr">↗</span>
+  </div>
+  <div class="svc-row rv" style="transition-delay:.16s">
+    <span class="svc-n">03</span>
+    <span class="svc-name">Touch Up &amp; Color Boost</span>
+    <span class="svc-desc">ฟื้นสีให้สดใสเหมือนวันแรก — ฟรีสำหรับลูกค้าเก่า</span>
+    <span class="svc-arr">↗</span>
+  </div>
+  <div class="svc-row rv" style="transition-delay:.24s">
+    <span class="svc-n">04</span>
+    <span class="svc-name">Flash Sessions</span>
+    <span class="svc-desc">ลายพิเศษ limited edition — first come first served</span>
+    <span class="svc-arr">↗</span>
+  </div>
+  <div class="svc-row rv" style="transition-delay:.32s">
+    <span class="svc-n">05</span>
+    <span class="svc-name">Free Consultation</span>
+    <span class="svc-desc">คุยไอเดีย, ออกแบบ, วางแผน placement — ไม่มีค่าใช้จ่าย</span>
+    <span class="svc-arr">↗</span>
+  </div>
+</section>
+
+<!-- BIG QUOTE -->
+<section class="bq">
+  <div class="bq-ghost" aria-hidden="true">PERMANENT</div>
+  <div class="bq-body">
+    <div class="bq-line rv">
+      <span class="bq-f">YOUR SKIN</span>
+      <span class="bq-badge">OUR CANVAS</span>
+    </div>
+    <div class="bq-line rv" style="transition-delay:.14s">
+      <span class="bq-o">YOUR STORY</span>
+    </div>
+    <div class="bq-line rv" style="transition-delay:.28s">
+      <span class="bq-pk">OUR</span>
+      <span class="bq-pko">OBSESSION</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="rv">
+    <h2 class="bk-h">
+      <span>READY</span><br>
+      <span class="bk-o">TO</span><br>
+      <span>INK?</span>
+    </h2>
+  </div>
+  <div class="bk-r rv" style="transition-delay:.18s">
+    <p class="bk-info">
+      DM เราได้เลยทาง Instagram<br>
+      หรือโทรมาคุยได้เลย — เราไม่กัด<br><br>
+      <strong>@hans.tattoo.color</strong><br>
+      LINE: @hanstattoo<br>
+      เปิด อังคาร–อาทิตย์ &nbsp;12:00–21:00
+    </p>
+    <a class="bk-btn" href="#">DM บน INSTAGRAM →</a>
+    <a class="bk-btn ghost" href="#">แอด LINE →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="f-logo">HAN'S <mark>TATTOO</mark> COLOR</div>
+      <p class="f-sub">LA style tattoo studio ใจกลางกรุงเทพฯ<br>Bold color. Custom design. Zero compromise.</p>
+    </div>
+    <div>
+      <div class="f-h">NAVIGATE</div>
+      <ul class="f-ul">
+        <li><a href="#work">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#booking">Book a Session</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-h">FIND US</div>
+      <ul class="f-ul">
+        <li><a href="#">@hans.tattoo.color</a></li>
+        <li><a href="#">LINE: @hanstattoo</a></li>
+        <li><a href="#">Bangkok, Thailand</a></li>
+        <li><a href="#">Tue–Sun 12:00–21:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© 2025 HAN'S TATTOO COLOR. ALL RIGHTS RESERVED.</span>
+    <span>THINK BEFORE YOU INK — THEN INK BOLDLY.</span>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('curRing');
+let mx = -100, my = -100, rx = -100, ry = -100;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+});
+(function tick() {
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a').forEach(a => {
+  a.addEventListener('mouseenter', () => { ring.style.width = '54px'; ring.style.height = '54px'; });
+  a.addEventListener('mouseleave', () => { ring.style.width = '38px'; ring.style.height = '38px'; });
+});
+
+// Marquee
+const words = [
+  'COLOR TATTOO','LA STYLE','CUSTOM INK','BOLD LINES',
+  "HAN'S TATTOO COLOR",'MAKE IT LOUD','PERMANENT ART',
+  'ZERO COMPROMISE','BANGKOK EDGY','YOUR SKIN OUR CANVAS'
+];
+const mq = document.getElementById('mqInner');
+[0,1].forEach(() => words.forEach(w => {
+  mq.insertAdjacentHTML('beforeend',
+    `<span class="mq-word">${w}</span><span class="mq-dot"></span>`);
+}));
+
+// Scroll reveals
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }});
+}, {threshold: 0.1});
+document.querySelectorAll('.rv,.rv-l').forEach(el => io.observe(el));
+
+// Counters
+const cio = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.to, steps = 55;
+    let n = 0;
+    const t = setInterval(() => {
+      n = Math.min(n + target/steps, target);
+      el.textContent = Math.round(n);
+      if (n >= target) clearInterval(t);
+    }, 22);
+    cio.unobserve(el);
+  });
+}, {threshold: 0.5});
+document.querySelectorAll('.cnt').forEach(el => cio.observe(el));
+
+// Gallery drag scroll
+const gal = document.getElementById('gallery');
+let down = false, sx, sl;
+gal.addEventListener('mousedown', e => { down=true; sx=e.pageX-gal.offsetLeft; sl=gal.scrollLeft; });
+gal.addEventListener('mouseleave', () => down=false);
+gal.addEventListener('mouseup', () => down=false);
+gal.addEventListener('mousemove', e => {
+  if(!down) return;
+  e.preventDefault();
+  gal.scrollLeft = sl - (e.pageX - gal.offsetLeft - sx) * 1.4;
+});
+</script>
+</body>
+</html>
